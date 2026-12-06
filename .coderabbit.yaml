@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Ladeno pro CodeRabbit FREE plan (souhrn PR + CLI/IDE revize). Na free planu se PR revize
+# pocita 1x za hodinu na vyvojare, proto se neposila prirustkova revize po kazdem pushi.
+language: cs-CZ
+tone_instructions: "Piš česky, stručně a věcně. Upozorni hlavně na bezpečnost, správnost a regrese. Styl, formátování a pojmenování přeskoč."
+early_access: false
+enable_free_tier: true
+reviews:
+  profile: quiet
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  estimate_code_review_effort: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  request_changes_workflow: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "renovate[bot]"
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/pnpm-lock.yaml"
+    - "!**/bun.lock"
+    - "!**/*.lock"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/.expo/**"
+    - "!**/*.min.js"
+    - "!**/*.map"
+    - "!**/*.snap"
+    - "!CHANGELOG.md"
+    - "!icons/**"
+    - "!samsung/**"
+    - "!tizen/**"
+    - "!android/**"
+    - "!privacy.html"
+  path_instructions:
+    - path: "js/**"
+      instructions: |
+        Check purchase and entitlement logic, local storage handling and crashes on missing data.
+    - path: "sw.js"
+      instructions: |
+        Check cache versioning and that stale assets cannot be served after an update.
