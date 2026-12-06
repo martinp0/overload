@@ -1,7 +1,19 @@
 import AppIntents
 
+// Siri AI Developer Preview. `@AppIntent(.tool)` conforms the intent to `ToolIntent`
+// (iOS 27.3+ beta) so Siri can call it. The macro is not in the current SDK.
+// Debug and Release leave SIRI_AI_DEVELOPER_PREVIEW undefined, so they compile the
+// same App Shortcuts as before. Define the flag only in the SiriAIPreview configuration,
+// and only with Xcode 27.3, for a development build or internal TestFlight.
+// A binary that contains a tool intent makes these App Shortcuts unavailable to Siri.
+// Spotlight and the Action button still use them, so the shortcuts stay.
+// https://developer.apple.com/documentation/appintents/bringing-custom-actions-and-content-to-siri
+
 /// "How did my last workout go?" from Shortcuts, Spotlight, the Action button or Siri.
 /// Reads the same local JSON as the app; nothing leaves the phone.
+#if SIRI_AI_DEVELOPER_PREVIEW
+@AppIntent(.tool)
+#endif
 struct LastWorkoutIntent: AppIntent {
     static var title: LocalizedStringResource = "Last Workout"
     static var description = IntentDescription("Tells you your most recent workout: name, when, duration, working sets and new records.")
@@ -24,6 +36,9 @@ struct LastWorkoutIntent: AppIntent {
 }
 
 /// Training volume for the last 7 days, handy for a weekly Shortcuts automation.
+#if SIRI_AI_DEVELOPER_PREVIEW
+@AppIntent(.tool)
+#endif
 struct WeekSummaryIntent: AppIntent {
     static var title: LocalizedStringResource = "This Week's Training"
     static var description = IntentDescription("Counts workouts and working sets in the last 7 days.")
