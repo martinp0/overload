@@ -61,6 +61,66 @@ open Overload.xcodeproj
 Pick your team under *Signing & Capabilities* for both targets, then run the `Overload` scheme on
 an iPhone paired with a Watch. The Watch app is embedded in the iPhone app.
 
+`Debug` and `Release` are the current-SDK builds. They do not define `SIRI_AI_DEVELOPER_PREVIEW`,
+so `LastWorkoutIntent` and `WeekSummaryIntent` stay ordinary App Shortcuts.
+
+`SiriAIPreview` is `Release` plus that flag. It compiles `@AppIntent(.tool)` on both intents.
+Generate the project and archive that configuration only with **Xcode 27.3** (the iOS 27.3 SDK,
+where `ToolIntent` exists). The current Xcode cannot compile the flag.
+
+```sh
+xcodebuild -scheme Overload -configuration SiriAIPreview \
+  -destination 'generic/platform=iOS' \
+  -archivePath build/Overload-SiriAI.xcarchive archive
+```
+
+Upload that archive only as a **development install or internal TestFlight**. Do not send it to
+external TestFlight or the App Store.
+
+## Siri AI Developer Preview
+
+Apple's guide is [Bringing custom actions and content to Siri](https://developer.apple.com/documentation/appintents/bringing-custom-actions-and-content-to-siri).
+The API used here is the `@AppIntent(.tool)` macro, which adds `ToolIntent` conformance.
+`ToolIntent` and `AppIntentTraits` are **iOS 27.3+ beta** (also iPadOS, Mac Catalyst, macOS and
+visionOS 27.3+ beta). During the preview the API can change. These two intents already have a
+`title` and a `description` and take no parameters, which is the metadata Siri uses to call a tool.
+They return a short summary and have no app entity, so they keep the default
+`IntentAuthenticationPolicy.alwaysAllowed` (the intent runs without asking for Face ID).
+
+In a `SiriAIPreview` binary, Apple says any tool intent makes the app's **App Shortcuts unavailable
+to Siri**. The shortcuts stay registered for Spotlight and the Action button. `OverloadShortcuts`
+is unchanged on purpose. Debug and Release do not contain a tool intent, so Siri phrases on those
+builds stay as they are today.
+
+What Apple requires before Siri AI will call the tools, from the
+[preview overview](https://developer.apple.com/documentation/appintents/siri-ai-developer-preview)
+and the [3 November 2026 announcement](https://developer.apple.com/news/?id=gdk2umrf):
+
+- A device that supports Apple Intelligence. The 8 June 2026 introduction lists iPhone 16 and later,
+  iPhone 15 Pro and iPhone 15 Pro Max (and the matching iPad, Mac, Vision Pro and Watch models).
+  This app's intents are on the iPhone target.
+- iOS 27.3 beta, with Siri set up. Siri evaluations do not run in Simulator; they need a physical
+  device. The Siri Integration Advisor is the check inside Xcode 27.3.
+- The device language set to a language Siri AI supports. As of 3 November 2026 that is English,
+  French, Japanese, Korean, Portuguese or Spanish. Czech is not one of them. Traditional Chinese,
+  Norwegian, Turkish and Vietnamese were listed as coming later, not as available that day.
+- A region where Apple Intelligence and Siri AI are available. **Siri AI is not available in the EU
+  on iOS, iPadOS or watchOS.** The same announcement says Apple is still looking for a path with the
+  EU, and the [8 June 2026 newsroom post](https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/)
+  says developers located in the EU cannot test or use these features for their apps on iOS, iPadOS
+  or watchOS. The Czech Republic is one of the 27 member states in that post. The post also says
+  Siri AI on macOS 27 and visionOS 27 is available to EU users, but Overload has neither target, so
+  that does not open an on-device test of these intents.
+- Not a user under 13.
+- Distribution: a build signed with a development profile and run from Xcode, or **internal**
+  TestFlight. External TestFlight and the App Store do not get the preview, even if the binary
+  contains the API. App Store submission of custom Siri AI actions opens in the spring, per the
+  3 November announcement.
+
+From a Czech iPhone there is no end-to-end Siri AI run of this app. The check that does run on the
+current SDK is Debug and Release: **Last Workout** and **This Week** stay in Shortcuts, Spotlight
+and the Action button, and those configurations do not compile `@AppIntent(.tool)`.
+
 | Target | Bundle ID | Platform |
 |---|---|---|
 | Overload | `cz.martinpohl.overload` | iOS 17+ |

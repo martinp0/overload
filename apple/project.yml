@@ -1,6 +1,14 @@
 # XcodeGen spec. Generate the Xcode project with:
 #   brew install xcodegen && cd apple && xcodegen generate && open Overload.xcodeproj
 name: Overload
+# Debug and Release match the current SDK and do not define SIRI_AI_DEVELOPER_PREVIEW.
+# SiriAIPreview is Release plus that flag. Build it only with Xcode 27.3, and ship the
+# archive only as a development build or internal TestFlight. Do not upload it to the
+# App Store or to external TestFlight: @AppIntent(.tool) is a Siri AI Developer Preview API.
+configs:
+  Debug: debug
+  Release: release
+  SiriAIPreview: release
 options:
   bundleIdPrefix: cz.martinpohl
   deploymentTarget:
@@ -34,6 +42,11 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
         INFOPLIST_KEY_UIFileSharingEnabled: YES
+      configs:
+        # Only this configuration compiles @AppIntent(.tool). Debug and Release stay on
+        # the App Shortcuts the current SDK already builds.
+        SiriAIPreview:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SIRI_AI_DEVELOPER_PREVIEW"
     dependencies:
       - target: OverloadWatch
   OverloadWatch:
