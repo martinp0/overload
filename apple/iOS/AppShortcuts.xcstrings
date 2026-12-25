@@ -64,6 +64,38 @@
           }
         }
       }
+    },
+    "Start today's workout in ${applicationName}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začni dnešní trénink v ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začni dnešný tréning v ${applicationName}"
+          }
+        }
+      }
+    },
+    "Start a workout in ${applicationName}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začni trénink v ${applicationName}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začni tréning v ${applicationName}"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

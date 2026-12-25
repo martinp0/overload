@@ -27,11 +27,12 @@ final class OverloadStore: ObservableObject {
     // MARK: Persistence
 
     private func load() {
-        guard let raw = try? Data(contentsOf: fileURL) else { return }
-        if let decoded = try? JSONCoding.decoder.decode(OverloadBackup.self, from: raw) {
+        if let raw = try? Data(contentsOf: fileURL),
+           let decoded = try? JSONCoding.decoder.decode(OverloadBackup.self, from: raw) {
             data = decoded
             sortHistory()
         }
+        WidgetBridge.publish(from: data)
     }
 
     private func persist() {
@@ -41,6 +42,7 @@ final class OverloadStore: ObservableObject {
         } catch {
             print("Overload: saving failed: \(error.localizedDescription)")
         }
+        WidgetBridge.publish(from: data)
         onChange?()
     }
 

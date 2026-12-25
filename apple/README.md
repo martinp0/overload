@@ -28,6 +28,12 @@ workout session, and keep the same history as the browser through the web app's 
 - **Import backup** / **Export backup** using exactly the JSON from the web app's
   *Settings → Export backup*. Import can either add only new workouts (matched by id) or replace
   everything, like the web app does. Export can be imported back in the browser.
+- Home Screen and Lock Screen widgets (small, medium, and accessory families) show this week's
+  workout count against a target of 3, the weekly streak, and the last or today's workout.
+  **Start workout** opens the Saved tab through `overload://start`. The widget is free; Overload
+  Pro still only gates extra saved workouts and older history. After generating the Xcode project,
+  enable the App Group `group.cz.martinpohl.overload` for `cz.martinpohl.overload` and
+  `cz.martinpohl.overload.widget`.
 
 ## Overload Pro (in-app purchase)
 
@@ -58,8 +64,13 @@ xcodegen generate
 open Overload.xcodeproj
 ```
 
-Pick your team under *Signing & Capabilities* for both targets, then run the `Overload` scheme on
-an iPhone paired with a Watch. The Watch app is embedded in the iPhone app.
+Pick your team under *Signing & Capabilities* for the iPhone, Watch and widget targets, then run
+the `Overload` scheme on an iPhone paired with a Watch. The Watch app and the widget extension
+are embedded in the iPhone app. Confirm the widget on a device or simulator: this tree is written
+so it can be compiled on macOS with Xcode; Linux cannot build WidgetKit.
+
+Snapshot unit tests (serialization, week count, streak, empty state, deep links) run with
+`cd apple && swift test`. The same file is the `OverloadTests` target after `xcodegen generate`.
 
 `Debug` and `Release` are the current-SDK builds. They do not define `SIRI_AI_DEVELOPER_PREVIEW`,
 so `LastWorkoutIntent` and `WeekSummaryIntent` stay ordinary App Shortcuts.
@@ -125,6 +136,8 @@ and the Action button, and those configurations do not compile `@AppIntent(.tool
 |---|---|---|
 | Overload | `cz.martinpohl.overload` | iOS 17+ |
 | OverloadWatch | `cz.martinpohl.overload.watchkitapp` | watchOS 10+ |
+| OverloadWidget | `cz.martinpohl.overload.widget` | iOS 17+ |
+| OverloadTests | `cz.martinpohl.overload.tests` | iOS 17+ |
 
 Capabilities: **HealthKit** on the Watch target, plus the Watch background mode
 `workout-processing`. Both are already in `project.yml`, but the HealthKit capability also has
@@ -138,6 +151,10 @@ to be enabled for the App ID in the Apple Developer portal.
 | `Shared/Engine.swift` | e1RM, records, stats and "last time" lookups, ported from `js/engine.js` |
 | `Shared/SyncPayload.swift` | What the phone and Watch send each other |
 | `iOS/OverloadStore.swift` | Local JSON store, import/merge/export, Watch context |
+| `Shared/WidgetSnapshot.swift` | App Group snapshot, Monday-start week count, weekly streak, deep links |
+| `iOS/WidgetBridge.swift` | Writes the snapshot after every history change and reloads WidgetKit |
+| `iOSWidget/` | WidgetKit extension (small, medium, Lock Screen accessories) |
+| `Tests/WidgetSnapshotTests.swift` | Snapshot serialization, streak/week count, empty state, deep links |
 | `iOS/PhoneSync.swift` | iPhone side of WatchConnectivity |
 | `watchOS/WatchStore.swift` | Watch state, workout in progress, sending finished workouts |
 | `watchOS/WorkoutManager.swift` | HealthKit workout session and builder |
