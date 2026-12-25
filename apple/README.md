@@ -33,7 +33,7 @@ workout session, and keep the same history as the browser through the web app's 
   **Start workout** opens the Saved tab through `overload://start`. The widget is free; Overload
   Pro still only gates extra saved workouts and older history. After generating the Xcode project,
   enable the App Group `group.cz.martinpohl.overload` for `cz.martinpohl.overload` and
-  `cz.martinpohl.overload.widget`.
+  `cz.martinpohl.overload.widgets`.
 
 ## Overload Pro (in-app purchase)
 
@@ -136,7 +136,7 @@ and the Action button, and those configurations do not compile `@AppIntent(.tool
 |---|---|---|
 | Overload | `cz.martinpohl.overload` | iOS 17+ |
 | OverloadWatch | `cz.martinpohl.overload.watchkitapp` | watchOS 10+ |
-| OverloadWidget | `cz.martinpohl.overload.widget` | iOS 17+ |
+| OverloadWidget | `cz.martinpohl.overload.widgets` | iOS 17+ |
 | OverloadTests | `cz.martinpohl.overload.tests` | iOS 17+ |
 
 Capabilities: **HealthKit** on the Watch target, plus the Watch background mode
