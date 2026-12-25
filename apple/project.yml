@@ -30,6 +30,16 @@ targets:
     sources:
       - path: Shared
       - path: iOS
+        excludes:
+          - Info.plist
+          - Overload.entitlements
+    entitlements:
+      path: iOS/Overload.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.cz.martinpohl.overload
+    info:
+      path: iOS/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: cz.martinpohl.overload
@@ -49,6 +59,8 @@ targets:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SIRI_AI_DEVELOPER_PREVIEW"
     dependencies:
       - target: OverloadWatch
+      - target: OverloadWidget
+        embed: true
   OverloadWatch:
     type: application
     platform: watchOS
@@ -75,3 +87,43 @@ targets:
       path: watchOS/Info.plist
       properties:
         WKBackgroundModes: [workout-processing]
+  OverloadWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iOSWidget
+        excludes:
+          - Info.plist
+          - OverloadWidget.entitlements
+      - path: Shared
+      - path: iOS/StartTodayWorkoutIntent.swift
+    entitlements:
+      path: iOSWidget/OverloadWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.cz.martinpohl.overload
+    info:
+      path: iOSWidget/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cz.martinpohl.overload.widget
+        PRODUCT_NAME: OverloadWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Overload
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+  OverloadTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cz.martinpohl.overload.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"

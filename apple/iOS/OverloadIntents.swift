@@ -77,6 +77,15 @@ struct OverloadShortcuts: AppShortcutsProvider {
             shortTitle: "This Week",
             systemImageName: "calendar"
         )
+        AppShortcut(
+            intent: StartTodayWorkoutIntent(),
+            phrases: [
+                "Start today's workout in \(.applicationName)",
+                "Start a workout in \(.applicationName)",
+            ],
+            shortTitle: "Start Workout",
+            systemImageName: "play.fill"
+        )
     }
 
     static var shortcutTileColor: ShortcutTileColor = .blue

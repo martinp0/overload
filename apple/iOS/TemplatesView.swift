@@ -7,6 +7,10 @@ struct TemplatesView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Label("Start today's workout on Apple Watch. Saved workouts below are pushed to the watch.", systemImage: "play.circle")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
                 if !sync.watchAvailable {
                     Section {
                         Label("Install Overload on your Apple Watch to start these workouts from your wrist.", systemImage: "applewatch")

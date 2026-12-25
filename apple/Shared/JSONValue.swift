@@ -43,4 +43,9 @@ enum JSONValue: Codable, Equatable, Sendable {
         if case .string(let s) = self { return s }
         return nil
     }
+
+    var numberValue: Double? {
+        if case .number(let n) = self { return n }
+        return nil
+    }
 }
